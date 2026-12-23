@@ -340,6 +340,18 @@
       }
       tbody td::before { content: attr(data-label); display: block; font-weight: 700; font-size: 0.8rem; color: #f8fafc; margin-bottom: 0.15rem; }
     }
+    /* Phone polish */
+    @media (max-width: 700px) {
+      .choice-btn { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; }
+      .choice-tag { white-space: nowrap; font-size: 0.72rem; }
+      .quick-options { display: grid; grid-template-columns: 1fr 1fr; }
+      .quick-options > span { grid-column: 1 / -1; }
+      .quick-options .chip-btn { height: 100%; font-size: 0.82rem; }
+      tbody tr > :is(td, th) { border-bottom-width: 1px; }
+      tbody tr > :is(td, th):last-child { border-bottom: none; }
+      tbody tr > th { background: #0b1220 !important; border-bottom: 2px solid var(--accent) !important; }
+      tbody tr > td.highlight { background: rgba(71, 140, 191, 0.24); border-left: 4px solid var(--accent); }
+    }
   </style>
 </head>
 <body>
