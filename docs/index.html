@@ -422,7 +422,7 @@
               <th scope="row"><strong>Target hardware &amp; FPS</strong></th>
               <td>Needs newer GPUs (Vulkan/Direct3D12/Metal), lots of RAM &amp; VRAM, &amp; heavy shader or Ray Tracing (RT) features</td>
               <td>Targets older PCs &amp; phones using basic OpenGL ES 3.0, dropping most visual effects</td>
-              <td class="highlight">A Graphics/Tech Demo that targets mobile (iOS/Android) &amp; PC (Windows/Linux/macOS) from an i5-4590 + HD 4600 (40–45 FPS, 2–4 GB RAM) up to better rigs, with auto-detection for Linux &amp; Windows</td>
+              <td class="highlight">A Graphics/Tech Demo that targets mobile (iOS/Android) &amp; PC (Windows/Linux/macOS) from an i5-4590 + HD 4600 (40 FPS mode, or a better-looking 30 FPS mode, 2–4 GB RAM) up to better rigs, with auto-detection for Linux &amp; Windows</td>
             </tr>
             <tr>
               <th scope="row"><strong>Art style &amp; tools</strong></th>
@@ -440,13 +440,13 @@
               <th scope="row"><strong>Dynamic lights</strong></th>
               <td>Groups moving lights in 3D space on the GPU, meant for stronger GPUs</td>
               <td>Hard 8-light cap per object before extra lights drop out</td>
-              <td class="highlight">Targets the nearest, brightest moving lights around you instead of hitting an 8-light cutoff, keeping mobile &amp; desktop CPUs in mind</td>
+              <td class="highlight">Targets the nearest, brightest moving lights around you instead of hitting an 8-light cutoff, keeping mobile &amp; desktop CPUs in mind, using cheap tricks so it stays fast</td>
             </tr>
             <tr>
               <th scope="row"><strong>Bounce light / Global Illumination (GI) &amp; Ray Tracing (RT)</strong></th>
               <td>Real-time Global Illumination (GI: light bouncing off surfaces) or hardware Ray Tracing (RT) needing newer GPUs</td>
               <td>No dynamic bounce lighting &amp; uses static baked lighting, so unbaked areas look flat</td>
-              <td class="highlight">Uses fake RT: blends screen-space bounce, probes (saved light snapshots), baked lighting fallback, &amp; extra off-screen border geometry so dark spots bounce light without real RT</td>
+              <td class="highlight">Uses fake RT: blends screen-space bounce, probes (saved light snapshots), baked lighting fallback, &amp; extra off-screen border geometry so dark spots bounce light without real RT (made for stronger PCs)</td>
             </tr>
             <tr>
               <th scope="row"><strong>Shadows &amp; Ambient Occlusion (AO)</strong></th>
@@ -482,13 +482,13 @@
               <th scope="row"><strong>Shader warm-up &amp; pacing</strong></th>
               <td>Raw FPS only, or steady frame pacing with fewer shader hitches on newer GPUs</td>
               <td>Raw FPS only &amp; is prone to stutters the first time new effects appear</td>
-              <td class="highlight">Uses a short pre-shader compilation step at 240p/360p to cut stutters, plus optional reprojection smoothing (shifting past frames to match camera motion) to help 40–45 FPS feel closer to 60Hz+</td>
+              <td class="highlight">Uses a short pre-shader compilation step at 240p/360p to cut stutters, plus optional reprojection smoothing (shifting past frames to match camera motion) to help 40 FPS feel smoother</td>
             </tr>
             <tr>
               <th scope="row"><strong>Particles, grass &amp; decals</strong></th>
               <td>Heavy GPU particles (sparks, dust, smoke) &amp; full post-processing (screen effects) or decal (sticker/mark) stacks</td>
-              <td>Basic particles &amp; fewer surface details (no decals or heavy post-effects)</td>
-              <td class="highlight">Uses safe CPU particles, batched (grouped) models/foliage, swaying grass shaders, &amp; pooled (reused) floor decals without hitting ANGLE or mobile limits</td>
+              <td>Basic particles &amp; fewer surface details (limited decals, no heavy post-effects)</td>
+              <td class="highlight">Uses safe CPU particles, batched (grouped) models/foliage, swaying grass shaders, &amp; pooled (reused) floor decals, plus breakable objects, without hitting ANGLE or mobile limits</td>
             </tr>
             <tr>
               <th scope="row"><strong>Plugins &amp; mod/dev friendly</strong></th>
@@ -518,7 +518,7 @@
               <th scope="row"><strong>Backend, build &amp; targets</strong></th>
               <td>Vulkan 1.0+/D3D12 (crashes on HD 4600 Win); RT/upscaler plugins require modern RTX/RDNA GPUs &amp; high VRAM</td>
               <td>OpenGL ES 3.0 via ANGLE (D3D11) on Win; native Mesa OpenGL on Linux; mobile GLES/Vulkan</td>
-              <td class="highlight">Open-source Godot 4.8 (<code>gl_compatibility</code>) for 2027 with 100% pure GDScript + <code>.gdshader</code> files (no C++ plugins, GDExtensions, or <code>CompositorEffect</code>) for other devs &amp; mobile (iOS/Android) + desktop (Win auto-detect using statically linked <code>opengl3_angle</code> D3D11 on HD 4600 &amp; Linux native Mesa <code>crocus</code> OpenGL), i5-4590 + HD 4600 floor (~40–45 FPS target), borderless fullscreen (<code>DisplayServer.WINDOW_MODE_FULLSCREEN</code>), 2–4 GB RAM max, 5–15 GB disk (500 MB–2 GB graphics/tech demo with third-person movement &amp; A-to-B NPCs, no combat; ~6-month target on itch.io; maybe Steam later)</td>
+              <td class="highlight">Open-source Godot 4.8 (<code>gl_compatibility</code>) for 2027 with 100% pure GDScript + <code>.gdshader</code> files (no C++ plugins, GDExtensions, or <code>CompositorEffect</code>) for other devs &amp; mobile (iOS/Android) + desktop (Win auto-detect using statically linked <code>opengl3_angle</code> D3D11 on HD 4600 &amp; Linux native Mesa <code>crocus</code> OpenGL), i5-4590 + HD 4600 floor (~40 FPS performance target, 30 FPS quality mode), borderless fullscreen (<code>DisplayServer.WINDOW_MODE_FULLSCREEN</code>), 2–4 GB RAM max, 5–15 GB disk (500 MB–2 GB graphics/tech demo with third-person movement &amp; A-to-B NPCs, no combat; ~6-month target on itch.io; maybe Steam later)</td>
             </tr>
             <tr>
               <th scope="row"><strong>Art style &amp; tools</strong></th>
@@ -530,7 +530,7 @@
               <th scope="row"><strong>Base shading &amp; light</strong></th>
               <td>Multi-pass clustered PBR lighting &amp; shadow maps</td>
               <td>Basic single/multi-pass GLES3 PBR (capped at 8 Omni + 8 Spot lights per mesh)</td>
-              <td class="highlight">Single-pass custom <code>forward.gdshader</code> (&le; 4 vertex texture lookups; wrapped time uniform <code>wrapf(accumulated_time, 0.0, 3600.0)</code> to prevent float drift) + 1 dynamically moving <code>BAKE_DISABLED</code> <code>DirectionalLight3D</code> for day/night with player control/scrubbing (no multiple baked maps) + baked <code>LightmapGI</code>/vertex fallback; pure GDScript + <code>.gdshader</code></td>
+              <td class="highlight">Single-pass custom <code>forward.gdshader</code> (&le; 4 vertex texture lookups; wrapped time uniform <code>wrapf(accumulated_time, 0.0, 3600.0)</code> to prevent float drift) + 1 dynamically moving <code>BAKE_DISABLED</code> <code>DirectionalLight3D</code> for day/night with player control/scrubbing (no multiple baked maps) + baked <code>LightmapGI</code>/vertex fallback; vertex baking for interiors (RGB lamp light, alpha sky visibility) &amp; compressed low-res baked lighting (like <em>Sonic Unleashed</em>); pure GDScript + <code>.gdshader</code></td>
             </tr>
             <tr>
               <th scope="row"><strong>Dynamic light culling</strong></th>
@@ -542,7 +542,7 @@
               <th scope="row"><strong>GI &amp; pseudo-RT</strong></th>
               <td>Built-in SDFGI, VoxelGI, &amp; SSIL + Vulkan compute/HW RT plugins (require Vulkan &amp; newer GPUs)</td>
               <td>None (static <code>LightmapGI</code> &amp; <code>ReflectionProbe</code> only; plugins don't fit)</td>
-              <td class="highlight">Hybrid fake-RT / GI built from open-source GLSL math in <code>.gdshader</code> without <code>CompositorEffect</code> or <code>NORMAL_ROUGHNESS_TEXTURE</code> (reconstructing view-space normals from <code>DEPTH_TEXTURE</code>): consolidated screen-space <code>.gdshader</code> pass via fullscreen quad (<code>extra_cull_margin = 16384.0</code>) inside the 3D <code>SubViewport</code> + <code>ReflectionProbe</code> / cubemaps + baked <code>LightmapGI</code>/vertex fallback + MGS2-style duplicated map geometry in a 20–30% overscan border</td>
+              <td class="highlight">Hybrid fake-RT / GI built from open-source GLSL math in <code>.gdshader</code> without <code>CompositorEffect</code> or <code>NORMAL_ROUGHNESS_TEXTURE</code> (reconstructing view-space normals from <code>DEPTH_TEXTURE</code>): consolidated screen-space <code>.gdshader</code> pass via fullscreen quad (<code>extra_cull_margin = 16384.0</code>) inside the 3D <code>SubViewport</code> + <code>ReflectionProbe</code> / cubemaps + baked <code>LightmapGI</code>/vertex fallback + MGS2-style duplicated map geometry in a 20–30% overscan border (fake-RT preset for higher-end GPUs; screen-space passes run before the upscale at 1/2, 1/3, or 1/4 res where depth access allows, with a custom depth-aware spatial cleanup)</td>
             </tr>
             <tr>
               <th scope="row"><strong>Shadows &amp; AO</strong></th>
@@ -572,20 +572,41 @@
               <th scope="row"><strong>Upscaling &amp; temporal</strong></th>
               <td>Native res, built-in FSR 1.0 / FSR 2.2, or DLSS/XeSS / FSR 3 plugins (require Vulkan/compute/vendor SDKs &amp; break on HD 4600)</td>
               <td>Native res or basic bilinear stretch only (no denoising; upscaler plugins unsupported)</td>
-              <td class="highlight">TAA-lite 20–30% overscanned 480p/540p reconstructed to 720p+ via GDScript FOV math (<code>2.0 * atan(tan(deg_to_rad(base_fov) * 0.5) * overscan_scale)</code>), Halton(2,3) vertex jitter on <code>PROJECTION_MATRIX</code> with an un-jittered <code>prev_vp</code> matrix for depth reprojection + explicitly clamped <code>3x3</code> YCoCg neighborhood clamping, using GDScript ping-ponged <code>SubViewport</code>s (<code>UPDATE_ONCE</code>) &amp; <code>RGBAH</code> buffers to cut DDR3 bandwidth</td>
+              <td class="highlight">TAA-lite (2–3 jitter frames, adjustable 0–30% overscan slider aiming for 20–30%) 480p/540p reconstructed to 720p+ via GDScript FOV math (<code>2.0 * atan(tan(deg_to_rad(base_fov) * 0.5) * overscan_scale)</code>), Halton(2,3) vertex jitter on <code>PROJECTION_MATRIX</code> with an un-jittered <code>prev_vp</code> matrix for depth reprojection + explicitly clamped <code>3x3</code> YCoCg neighborhood clamping, using GDScript ping-ponged <code>SubViewport</code>s (<code>UPDATE_ONCE</code>) &amp; <code>RGBAH</code> buffers to cut DDR3 bandwidth; compared against bilinear &amp; bicubic with no or very cheap sharpening</td>
             </tr>
             <tr>
               <th scope="row"><strong>Warm-up &amp; frame pacing</strong></th>
               <td>Raw FPS only (or vendor frame-gen plugins needing newer GPUs)</td>
               <td>Raw FPS only</td>
-              <td class="highlight">Pre-recorded 240p/360p GDScript loading warm-up pass (<code>ShaderMaterial</code>s, particles, decals &amp; camera/movement sequence) to compile <code>FXC</code> shaders upfront &amp; cut stutters (since Compatibility lacks Vulkan/D3D12 ubershaders), plus optional camera-reprojection smoothing to help 40–45 FPS feel closer to 60+ Hz</td>
+              <td class="highlight">Pre-recorded 240p/360p GDScript loading warm-up pass (<code>ShaderMaterial</code>s, particles, decals &amp; camera/movement sequence) to compile <code>FXC</code> shaders upfront &amp; cut stutters (since Compatibility lacks Vulkan/D3D12 ubershaders), plus optional camera-reprojection smoothing to help 40 FPS feel smoother</td>
             </tr>
             <tr>
               <th scope="row"><strong>Movement, NPCs &amp; decals</strong></th>
               <td>Full gameplay/combat/AI systems, <code>GPUParticles3D</code> compute collisions &amp; <code>Decal</code> node</td>
-              <td>Basic <code>GPUParticles3D</code> (no collisions/sub-emitters) &amp; no <code>Decal</code> node</td>
-              <td class="highlight">Third-person character movement &amp; simple point-A-to-point-B enemy NPCs (no combat) for the graphics/tech demo, paired with shader vertex animation, <code>MultiMeshInstance3D</code> batching, <code>CPUParticles3D</code> (avoiding <code>GPUParticles</code> ANGLE vertex-texture link limits), &amp; pooled projected decal quads</td>
+              <td>Basic <code>GPUParticles3D</code> (no collisions/sub-emitters); <code>Decal</code> node supported since 4.8 (more limited counts)</td>
+              <td class="highlight">Third-person character movement &amp; simple point-A-to-point-B enemy NPCs (no combat) for the graphics/tech demo, paired with shader vertex animation, <code>MultiMeshInstance3D</code> batching, <code>CPUParticles3D</code> (avoiding <code>GPUParticles</code> ANGLE vertex-texture link limits), &amp; 4.8 <code>Decal</code> nodes or pooled projected decal quads; breakables swap to pre-broken chunks (no baked shadows, pooled &amp; capped debris)</td>
             </tr>
+          </tbody>
+        </table>
+      </div>
+    
+      <p style="margin: 0 0 0.6rem"><strong>Paper cost estimates:</strong> HD 4600 at 960×540, no overscan &amp; fake RT off</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Paper cost estimates">
+        <table style="min-width: 0">
+          <thead><tr><th scope="col">Feature (on paper, not measured)</th><th scope="col">Guess (ms)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Base scene with faked or baked lighting</th><td>5–9</td></tr>
+            <tr><th scope="row">Short-range sun shadows</th><td>1–3</td></tr>
+            <tr><th scope="row">Faked dynamic lights</th><td>0.5–2</td></tr>
+            <tr><th scope="row">SSAO (reduced res)</th><td>0.7–1.5</td></tr>
+            <tr><th scope="row">Contact shadows (reduced res)</th><td>0.5–1.5</td></tr>
+            <tr><th scope="row">SSR (reduced res)</th><td>1–2.5</td></tr>
+            <tr><th scope="row">POM</th><td>0.3–2</td></tr>
+            <tr><th scope="row">Fog &amp; cloud cards</th><td>0.7–2</td></tr>
+            <tr><th scope="row">Duplicated reflection geometry</th><td>1–3</td></tr>
+            <tr><th scope="row">TAA-lite</th><td>1–3</td></tr>
+            <tr><th scope="row">Upscale with light sharpen</th><td>0.7–1.8</td></tr>
+            <tr><th scope="row"><strong>Everything</strong></th><td><strong>12–31</strong> (25 ms = 40 FPS)</td></tr>
           </tbody>
         </table>
       </div>
@@ -617,7 +638,7 @@
               <th scope="row"><span class="phase-tag">Stage 2</span><span class="timeline">Months 2–4 (~6-Mo Target)</span></th>
               <td><strong>Sun/moon control, depth &amp; warm-up</strong></td>
               <td>Dynamically moving sun &amp; moon that you can also adjust/control yourself, fake bounce light, surface depth (like brick &amp; stone), contact shadows/AO sliders, &amp; a quick 240p/360p warm-up step to cut first-time stutters</td>
-              <td class="highlight">Controllable day/night atmosphere &amp; steadier 40–45 FPS (with optional smoothing)</td>
+              <td class="highlight">Controllable day/night atmosphere &amp; steadier 40 FPS (or 30 FPS with nicer graphics)</td>
             </tr>
             <tr>
               <th scope="row"><span class="phase-tag">Stage 3</span><span class="timeline">Months 4–5 (~6-Mo Target)</span></th>
@@ -653,19 +674,19 @@
               <th scope="row"><span class="phase-tag">Phase 1</span><span class="timeline">Months 1–2 (~6-Mo Target)</span></th>
               <td><strong>1.1 Backend &amp; upscaler</strong></td>
               <td>Lock project to Godot 4.8 <code>gl_compatibility</code> with 100% pure GDScript + <code>.gdshader</code> files (no C++ plugins, GDExtensions, or <code>CompositorEffect</code>) across mobile (iOS/Android) &amp; desktop (Win auto-detect using statically linked <code>opengl3_angle</code> D3D11 on HD 4600 &amp; Linux native Mesa <code>crocus</code> OpenGL) with borderless fullscreen (<code>DisplayServer.WINDOW_MODE_FULLSCREEN</code>). Set up the 20–30% overscanned <code>SubViewport</code> with FOV math, Halton(2,3) vertex jitter on <code>PROJECTION_MATRIX</code>, un-jittered <code>prev_vp</code> depth reprojection with explicitly clamped <code>3x3</code> YCoCg neighborhood clamping, GDScript ping-ponged history viewports (<code>UPDATE_ONCE</code>), &amp; a crisp native-res HUD</td>
-              <td>480p/540p &rarr; 720p+ TAA-lite reprojection upscaler targeting mobile &amp; desktop with sharp HUD &amp; no readback stalls</td>
+              <td>480p/540p &rarr; 720p+ TAA-lite reprojection upscaler targeting mobile &amp; desktop with sharp HUD &amp; no readback stalls. Test first: add one feature at a time on the HD 4600, check depth access for reduced-res passes, &amp; compare bilinear vs bicubic vs TAA-lite (2–3 frames) while moving</td>
             </tr>
             <tr>
               <th scope="row"><span class="phase-tag">Phase 1</span><span class="timeline">Months 1–2 (~6-Mo Target)</span></th>
               <td><strong>1.2 Forward shader &amp; CPU lights</strong></td>
-              <td>Write single-pass <code>forward.gdshader</code> (&le; 4 vertex texture lookups; wrapped time uniform <code>wrapf(accumulated_time, 0.0, 3600.0)</code> to prevent float drift; PS2/N64-leaning style; 1 dynamically moving <code>BAKE_DISABLED</code> <code>DirectionalLight3D</code> for day/night with player control/scrubbing instead of multiple baked maps) with <code>LightmapGI</code>/vertex fallback, detail normal maps, &amp; constant-bounded 3D surface depth / POM / Silhouette POM (SPOM; early <code>break</code> + <code>textureLod(..., 0.0)</code>; 0–4 steps max on HD 4600/mobile floor). Hook up GDScript <code>WorkerThreadPool</code> light culling packing sorted light data into a <code>64x2</code> <code>Image.FORMAT_RGBAF</code> texture with <code>light_tex.update(image)</code> once per frame for a <code>global uniform sampler2D</code></td>
+              <td>Write single-pass <code>forward.gdshader</code> (&le; 4 vertex texture lookups; wrapped time uniform <code>wrapf(accumulated_time, 0.0, 3600.0)</code> to prevent float drift; PS2/N64-leaning style; 1 dynamically moving <code>BAKE_DISABLED</code> <code>DirectionalLight3D</code> for day/night with player control/scrubbing instead of multiple baked maps) with <code>LightmapGI</code>/vertex fallback, detail normal maps, &amp; constant-bounded 3D surface depth / POM / Silhouette POM (SPOM; early <code>break</code> + <code>textureLod(..., 0.0)</code>; 0–4 steps max on HD 4600/mobile floor). Hook up GDScript <code>WorkerThreadPool</code> light culling packing sorted light data into a <code>64x2</code> <code>Image.FORMAT_RGBAF</code> texture with <code>light_tex.update(image)</code> once per frame for a <code>global uniform sampler2D</code>. Keep dynamic lights faked/cheap, try vertex baking on one room with a doorway, &amp; use AI-assisted graphics code that I test myself</td>
               <td>Controllable dynamic sun/moon, multi-light &amp; 3D surface depth across target devices</td>
             </tr>
             <tr>
               <th scope="row"><span class="phase-tag">Phase 2</span><span class="timeline">Months 2–4 (~6-Mo Target)</span></th>
               <td><strong>2.1 Consolidated screen-space &amp; post</strong></td>
               <td>Port open-source GLSL math directly into <code>.gdshader</code> files without <code>CompositorEffect</code> or <code>NORMAL_ROUGHNESS_TEXTURE</code>, reconstructing view-space normals from <code>DEPTH_TEXTURE</code> &amp; running consolidated half/quarter-res screen-space effects (IGN SSAO, screen-space contact shadows, SSR/fake-RT bounce/cavity) via a fullscreen quad (<code>extra_cull_margin = 16384.0</code>) inside the 3D <code>SubViewport</code> using <code>RGBAH</code> buffers, clamped <code>texelFetch()</code> coords, &amp; a separate cleanup/temporal upsample <code>.gdshader</code> pass to save DDR3 bandwidth &amp; keep <code>FXC</code> fast</td>
-              <td>Clean lighting/AO &amp; steady ~40–45 FPS target (up to 60+ Hz with smoothing)</td>
+              <td>Clean lighting/AO &amp; steady ~40 FPS (25 ms) performance target, plus a 30 FPS (33 ms) higher-quality mode</td>
             </tr>
             <tr>
               <th scope="row"><span class="phase-tag">Phase 2</span><span class="timeline">Months 2–4 (~6-Mo Target)</span></th>
@@ -677,12 +698,12 @@
               <th scope="row"><span class="phase-tag">Phase 3</span><span class="timeline">Months 4–5 (~6-Mo Target)</span></th>
               <td><strong>3.1 Tech showcase space &amp; presets</strong></td>
               <td>Build PS2/N64-leaning art/models/textures with Blockbench, Blender 3.6 LTS, &amp; Paint.NET/Aseprite (doing most things myself &amp; asking friends/family for help on massive tasks); add third-person character movement (no combat) &amp; basic point-A-to-point-B enemy NPCs, sun/moon controls, graphics presets (480p/540p/720p+ &amp; AO/3D depth/reprojection toggles), a frame-time/RAM/draw-call counter, &amp; mobile + Win/Linux exports</td>
-              <td>Graphics/tech showcase targeting ~40–45 FPS on HD 4600/mobile</td>
+              <td>Graphics/tech showcase targeting ~40 FPS on HD 4600/mobile</td>
             </tr>
             <tr>
               <th scope="row"><span class="phase-tag">Phase 4</span><span class="timeline">Months 5–6 (~6-Mo Target)</span></th>
               <td><strong>4.1 Batching, particles &amp; NPC motion</strong></td>
-              <td>Refine third-person movement &amp; simple A-to-B enemy NPC patrols (no combat) with <code>CPUParticles3D</code>, <code>MultiMeshInstance3D</code> batching, pooled floor decals, &amp; vertex shader motion (avoiding <code>GPUParticles</code> ANGLE vertex-texture link limits)</td>
+              <td>Refine third-person movement &amp; simple A-to-B enemy NPC patrols (no combat) with <code>CPUParticles3D</code>, <code>MultiMeshInstance3D</code> batching, 4.8 decals or pooled floor decals, one test breakable crate, &amp; vertex shader motion (avoiding <code>GPUParticles</code> ANGLE vertex-texture link limits)</td>
               <td>Smooth traversal &amp; light CPU/instanced effects on mobile &amp; desktop</td>
             </tr>
             <tr>
@@ -697,7 +718,7 @@
     </section>
 
     <div class="callout" id="shared-callout">
-      <strong>Quick Hardware Notes:</strong> Pure GDScript + <code>.gdshader</code> open-source stack (2–4 GB RAM max) on Godot 4.8 <code>gl_compatibility</code>. Uses default Windows auto-detect (<code>opengl3_angle</code> D3D11 on HD 4600), Linux Mesa <code>crocus</code>, mobile (iOS/Android), borderless fullscreen, 240p/360p shader warm-up, &amp; consolidated <code>RGBAH</code> passes.
+      <strong>Quick Hardware Notes:</strong> Pure GDScript + <code>.gdshader</code> open-source stack (2–4 GB RAM max) on Godot 4.8 <code>gl_compatibility</code>. Uses default Windows auto-detect (<code>opengl3_angle</code> D3D11 on HD 4600), Linux Mesa <code>crocus</code>, mobile (iOS/Android), borderless fullscreen, 240p/360p shader warm-up, &amp; consolidated <code>RGBAH</code> passes. Costs are paper estimates until tested; iOS builds need a Mac with Xcode.
     </div>
   </div>
 
