@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Godot 4.8 Custom Rendering Pipeline — 2027 Hub</title>
+  <meta name="description" content="2027 Godot 4.8 Compatibility rendering pipeline hub for mobile (iOS/Android) and desktop (Windows/Linux), featuring Gamer Edition, Technical Edition, and Roadmaps.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0f172a">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Godot 4.8 Custom Rendering Pipeline — 2027 Hub">
+  <meta property="og:description" content="2027 Godot 4.8 Compatibility rendering hub across mobile and desktop: Gamer Edition, Technical Edition, and Roadmaps.">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #162032;
+      --border: #334155;
+      --text: #f1f5f9;
+      --text-muted: #cbd5e1;
+      --accent: #478cbf;
+      --accent-light: #7dd3fc;
+      --badge-bg: #1d3557;
+      --warn-bg: #2e200f;
+      --warn-border: #d97706;
+      --warn-text: #fde68a;
+    }
+    html {
+      scrollbar-gutter: stable;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.5;
+      padding: 1.5rem 1rem;
+    }
+    .container {
+      max-width: 1380px;
+      width: 96%;
+      margin: 0 auto;
+    }
+    header {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 1.25rem;
+    }
+    h1 {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: #f8fafc;
+      margin-bottom: 0.35rem;
+    }
+    .subtitle {
+      color: var(--accent-light);
+      font-size: 0.98rem;
+      font-weight: 500;
+    }
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 0.9rem;
+    }
+    .badge {
+      background: var(--badge-bg);
+      border: 1px solid #2b4c7e;
+      color: #e0f2fe;
+      font-size: 0.85rem;
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+    .choice-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1.4rem;
+    }
+    .choice-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #f8fafc;
+      margin-bottom: 0.25rem;
+    }
+    .choice-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+    .choice-btn {
+      text-align: left;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.1rem;
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+    }
+    .choice-btn:hover {
+      border-color: var(--accent-light);
+    }
+    .choice-btn.active {
+      background: rgba(71, 140, 191, 0.18);
+      border-color: var(--accent);
+      box-shadow: inset 0 0 0 1px var(--accent);
+    }
+    .choice-tag {
+      display: inline-block;
+      background: #1e3a5f;
+      color: #bfdbfe;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.18rem 0.55rem;
+      border-radius: 5px;
+      margin-bottom: 0.4rem;
+    }
+    .choice-heading {
+      display: block;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #f8fafc;
+      margin-bottom: 0.25rem;
+    }
+    .choice-sub {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+    .quick-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 1rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--border);
+      align-items: center;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+    .chip-btn {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.86rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+    }
+    .chip-btn.active {
+      border-color: var(--accent-light);
+      color: var(--accent-light);
+      background: #16253b;
+    }
+    .view-section {
+      display: none;
+    }
+    .view-section.active {
+      display: block;
+    }
+    .wip-banner {
+      background: rgba(71, 140, 191, 0.14);
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      margin-bottom: 1rem;
+      font-size: 0.92rem;
+      color: #e2e8f0;
+    }
+    .wip-banner strong {
+      color: var(--accent-light);
+    }
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      margin-bottom: 1.25rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      min-width: 820px;
+    }
+    thead th {
+      background: #0b1220;
+      color: #f8fafc;
+      text-align: center;
+      font-weight: 600;
+      font-size: 1.02rem;
+      padding: 0.85rem 1rem;
+      border-bottom: 2px solid var(--accent);
+      border-right: 2px solid var(--border);
+    }
+    thead th:last-child {
+      border-right: none;
+    }
+    thead th.highlight {
+      background: rgba(42, 82, 132, 0.50);
+      border-left: 2px solid var(--accent);
+    }
+    tbody :is(td, th) {
+      padding: 0.62rem 0.85rem;
+      border-bottom: 2px solid var(--border);
+      border-right: 2px solid var(--border);
+      vertical-align: top;
+      font-size: 0.9rem;
+      line-height: 1.4;
+    }
+    tbody :is(td, th):last-child {
+      border-right: none;
+    }
+    tbody tr:nth-child(even) {
+      background: var(--surface-alt);
+    }
+    tbody tr:last-child :is(td, th) {
+      border-bottom: none;
+    }
+    tbody td.highlight {
+      background: rgba(110, 175, 224, 0.08);
+      border-left: 2px solid var(--accent);
+    }
+    .phase-tag {
+      display: inline-block;
+      background: #1e3a5f;
+      color: #bfdbfe;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      margin-bottom: 0.2rem;
+    }
+    .timeline {
+      display: block;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+    code {
+      background: #0f172a;
+      color: #7dd3fc;
+      padding: 0.12rem 0.36rem;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+    }
+    .callout {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-left: 4px solid var(--warn-border);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      font-size: 1.04rem;
+      line-height: 1.52;
+      color: var(--warn-text);
+      margin-bottom: 0.5rem;
+      overflow: hidden;
+    }
+    .callout.is-hidden {
+      display: none;
+    }
+    .callout strong {
+      color: #fbbf24;
+      font-size: 1.06rem;
+    }
+    .callout code {
+      background: rgba(0, 0, 0, 0.35);
+      color: #fcd34d;
+      font-size: 0.94em;
+    }
+    .compact-mode tbody :is(td, th),
+    .compact-mode thead th {
+      padding-top: 0.3rem;
+      padding-bottom: 0.3rem;
+      line-height: 1.25;
+    }
+    @media (max-width: 1050px) {
+      .choice-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 640px) {
+      .choice-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  
+    tbody th { text-align: left; font-weight: 400; }
+    :is(td, th):has(+ .highlight) { border-right: none; }
+    tr > :first-child { position: sticky; left: 0; z-index: 1; }
+    tbody th { background: var(--surface); }
+    tbody tr:nth-child(even) th { background: var(--surface-alt); }
+
+    .motion .choice-btn, .motion .chip-btn, .motion .badge {
+      transition: translate .18s ease, scale .12s ease, border-color .18s ease, background .18s ease, box-shadow .18s ease;
+    }
+    .motion .choice-btn:hover { translate: 0 -4px; box-shadow: 0 8px 18px rgba(0,0,0,.35); }
+    .motion .chip-btn:hover, .motion .badge:hover { translate: 0 -2px; }
+    .motion .choice-btn:active, .motion .chip-btn:active { scale: .96; }
+    .motion :is(thead, tbody) :is(td, th) {
+      transition: padding .3s ease, line-height .3s ease, box-shadow .18s ease;
+    }
+    .motion tbody tr:hover td { box-shadow: inset 0 0 0 100vmax rgba(125,211,252,.07); }
+    .view-section.active { display: flow-root; }
+  
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    @media (max-width: 700px) {
+      body { padding: 0.75rem 0.6rem; }
+      .container { width: 100%; }
+      header, .choice-panel { padding: 1rem; }
+      h1 { font-size: 1.3rem; }
+      .badge { border-radius: 8px; font-size: 0.8rem; }
+      .choice-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+      .choice-btn { padding: 0.7rem; }
+      .choice-heading { font-size: 0.95rem; }
+      .choice-sub { display: none; }
+      .chip-btn { padding: 0.55rem 0.75rem; }
+      .table-wrap { border: none; background: none; overflow: visible; }
+      table { min-width: 0; }
+      table, tbody, tbody tr { display: block; width: 100%; }
+      thead { display: none; }
+      tbody tr { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 0.8rem; overflow: hidden; }
+      tbody tr:nth-child(even) { background: var(--surface-alt); }
+      tbody tr > :is(td, th) {
+        display: block; position: static; width: auto !important; min-width: 0 !important;
+        border-right: none; overflow-wrap: anywhere; font-size: 0.95rem;
+      }
+      tbody td::before { content: attr(data-label); display: block; font-weight: 700; font-size: 0.8rem; color: #f8fafc; margin-bottom: 0.15rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header id="page-header">
+      <h1>Godot 4.8 Custom Rendering Pipeline - 2027 Interactive Hub</h1>
+      <p class="subtitle">Pick Gamer Edition, Technical Edition, Gamer Roadmap (W.I.P.), or Technical Roadmap below</p>
+      <div class="meta-bar">
+        <span class="badge">Mobile (iOS/Android) &amp; Desktop (Windows/Linux/macOS)</span>
+        <span class="badge">Minimum specs: i5-4590, HD 4600, 8 GB RAM &amp; 5–15 GB (estimated)</span>
+        <span class="badge">2027: itch.io (Maybe Steam Later) &bull; Open Source</span>
+        <span class="badge">Art: Me &amp; Friends &bull; Gameplay/AI: Me &bull; Pure GDScript + .gdshader</span>
+      </div>
+    </header>
+
+    <section class="choice-panel" id="choice-panel" aria-label="Edition Choices">
+      <div class="choice-title">Pick which one to view</div>
+      <div class="choice-desc">Click one of the 4 tabs below, all in one HTML file</div>
+      <div class="choice-grid">
+        <button type="button" class="choice-btn active" aria-pressed="true" data-view="gamer" onclick="selectView('gamer')">
+          <span class="choice-tag">1 &bull; Gamer View</span>
+          <span class="choice-heading">Gamer Edition</span>
+          <span class="choice-sub">For mobile &amp; PC players who tweak graphics settings</span>
+        </button>
+        <button type="button" class="choice-btn" aria-pressed="false" data-view="technical" onclick="selectView('technical')">
+          <span class="choice-tag">2 &bull; Technical View</span>
+          <span class="choice-heading">Technical Edition</span>
+          <span class="choice-sub">Forward+ vs Default Compatibility vs My 2027 Pure Stack</span>
+        </button>
+        <button type="button" class="choice-btn" aria-pressed="false" data-view="gamer-roadmap" onclick="selectView('gamer-roadmap')">
+          <span class="choice-tag">3 &bull; W.I.P. Gamer Plan</span>
+          <span class="choice-heading">Gamer Roadmap (W.I.P.)</span>
+          <span class="choice-sub">Player-focused 2027 milestones, performance &amp; demo</span>
+        </button>
+        <button type="button" class="choice-btn" aria-pressed="false" data-view="technical-roadmap" onclick="selectView('technical-roadmap')">
+          <span class="choice-tag">4 &bull; Dev Roadmap</span>
+          <span class="choice-heading">Technical Roadmap</span>
+          <span class="choice-sub">4 phases in 2027, 240p/360p warm-up &amp; itch.io demo</span>
+        </button>
+      </div>
+      <div class="quick-options">
+        <span>View options:</span>
+        <button type="button" class="chip-btn" id="btn-spacing" onclick="toggleSpacing()">Spacing: Normal</button>
+        <button type="button" class="chip-btn active" aria-pressed="true" id="btn-notes" onclick="toggleNotes()">ANGLE &amp; hardware notes</button>
+      </div>
+    </section>
+
+    <!-- CHOICE 1: GAMER EDITION -->
+    <section id="view-gamer" class="view-section active">
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Gamer Edition table">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col" style="width: 18%;">Configuration</th>
+              <th scope="col" style="width: 24%;">Heavy PC / Ray Tracing (RT) Setup (Forward+)</th>
+              <th scope="col" style="width: 20%;">Basic Old PC / Mobile Mode (Default Compatibility)</th>
+              <th scope="col" class="highlight" style="width: 38%;">My 2027 Compatibility Setup (Mobile &amp; PC)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><strong>Target hardware &amp; FPS</strong></th>
+              <td>Needs newer GPUs (Vulkan/Direct3D12/Metal), lots of RAM &amp; VRAM, &amp; heavy shader or Ray Tracing (RT) features</td>
+              <td>Targets older PCs &amp; phones using basic OpenGL ES 3.0, dropping most visual effects</td>
+              <td class="highlight">A Graphics/Tech Demo that targets mobile (iOS/Android) &amp; PC (Windows/Linux/macOS) from an i5-4590 + HD 4600 (40–45 FPS, 2–4 GB RAM) up to better rigs, with auto-detection for Linux &amp; Windows</td>
+            </tr>
+            <tr>
+              <th scope="row"><strong>Art style &amp; tools</strong></th>
+              <td>Heavy high-detail 3D meshes/models &amp; high-resolution textures</td>
+              <td>Simple low-detail models &amp; basic textures</td>
+              <td class="highlight">PS2/N64-leaning retro 3D style using Blockbench, Blender 3.6 LTS, &amp; Paint.NET/Aseprite; I'll do most things myself &amp; ask friends/family for help on massive tasks</td>
+            </tr>
+            <tr>
+              <th scope="row"><strong>World &amp; lighting</strong></th>
+              <td>Heavy clustered PBR (realistic light on materials), full dynamic lighting &amp; huge open worlds needing newer GPUs</td>
+              <td>Basic flat lighting with an 8-light-per-object limit</td>
+              <td class="highlight">More open than <em>Lies of P</em>/<em>Bloodborne</em> connected style with wider sightlines, extra paths &amp; zone freedom, dynamic day/night cycle, &amp; custom Forward+ like lighting, baked (pre-saved) light &amp; shadows</td>
+            </tr>
+            <tr>
+              <th scope="row"><strong>Dynamic lights</strong></th>
+              <td>Groups moving lights in 3D space on the GPU, meant for stronger GPUs</td>
+              <td>Hard 8-light cap per object before extra lights drop out</td>
+              <td class="highlight">Targets the nearest, brightest moving lights around you instead of hitting an 8-light cutoff, keeping mobile &amp; desktop CPUs in mind</td>
+            </tr>
+            <tr>
+              <th scope="row"><strong>Bounce light / Global Illumination (GI) &amp; Ray Tracing (RT)</strong></th>
+              <td>Real-time Global Illumination (GI: light bouncing off surfaces) or hardware Ray Tracing (RT) needing newer GPUs</td>
+              <td>No dynamic bounce lighting &amp; uses static baked lighting, so unbaked areas look flat</td>
+              <td class="highlight">Uses fake RT: blends screen-space bounce, probes (saved light snapshots), baked lighting fallback, &amp; extra off-screen border geometry so dark spots bounce light without real RT</td>
+            </tr>
+            <tr>
+              <th scope="row"><strong>Shadows &amp; Ambient Occlusion (AO)</strong></th>
+              <td>Detailed shadow maps &amp; built-in AO (shades corners &amp; crevices)</td>
+              <td>Basic shadows &amp; no built-in AO (shades corners &amp; crevices)</td>
+              <td class="highlight">Uses screen-space contact shadows plus AO (shades corners &amp; crevices where objects are placed) with a slider/toggle you can keep light on mobile/HD 4600 or turn up on stronger PCs</td>
+            </tr>
+            <tr>
+              <th scope="row"><strong>Surface depth (Parallax Occlusion Mapping / POM)</strong></th>
+              <td>Heavy extra 3D geometry or tessellation (splitting surfaces into finer triangles for displacement) for depth</td>
+              <td>Mostly flat normal-mapped walls &amp; floors (uses surface textures to fake depth)</td>
+              <td class="highlight">Inspired by <em>Crimson Desert</em>: adds depth on bricks, stone &amp; floors so flat surfaces look more 3D, with a cap you can keep low on phones/HD 4600 or turn up on stronger GPUs</td>
+            </tr>
+            <tr>
+              <th scope="row"><strong>Reflections</strong></th>
+              <td>Heavy screen-space or Ray Traced/RT reflection effects</td>
+              <td>Static cubemaps (6-sided images) or reflection probes only</td>
+              <td class="highlight">A mix of screen-space reflections, mirrored floor tricks, &amp; cubemaps/probes for floors, wet surfaces, etc. to fake RT (inspired by <em>MGS2</em>)</td>
+            </tr>
+            <tr>
+              <th scope="row"><strong>Fog, clouds &amp; Level of Detail (LODs)</strong></th>
+              <td>Heavy 3D volumetric (3D-shaped) fog &amp; clouds &amp; dense far models</td>
+              <td>Basic distance fog only &amp; sudden pop-in (objects snapping into view)</td>
+              <td class="highlight">Layered fog/cloud cards, mountain views, one-time sculpted terrain, &amp; impostors (flat images) or dithered LODs with steady frame times so fog &amp; distance don't tank FPS</td>
+            </tr>
+            <tr>
+              <th scope="row"><strong>Upscaling &amp; cleanup</strong></th>
+              <td>DLSS / FSR 2 / XeSS (upscalers that lower internal resolution while keeping the HUD sharp) locked to newer GPUs</td>
+              <td>Bilinear/basic blurry stretch scaling with no past-frame cleanup like TAA or DLSS/FSR/XeSS</td>
+              <td class="highlight">TAA-lite (Temporal Anti-Aliasing "lite", not full TAA) targets 480p/540p upscaled to 720p+ using past frames to clean up edges while keeping the HUD sharp on mobile &amp; PC</td>
+            </tr>
+            <tr>
+              <th scope="row"><strong>Shader warm-up &amp; pacing</strong></th>
+              <td>Raw FPS only, or steady frame pacing with fewer shader hitches on newer GPUs</td>
+              <td>Raw FPS only &amp; is prone to stutters the first time new effects appear</td>
+              <td class="highlight">Uses a short pre-shader compilation step at 240p/360p to cut stutters, plus optional reprojection smoothing (shifting past frames to match camera motion) to help 40–45 FPS feel closer to 60Hz+</td>
+            </tr>
+            <tr>
+              <th scope="row"><strong>Particles, grass &amp; decals</strong></th>
+              <td>Heavy GPU particles (sparks, dust, smoke) &amp; full post-processing (screen effects) or decal (sticker/mark) stacks</td>
+              <td>Basic particles &amp; fewer surface details (no decals or heavy post-effects)</td>
+              <td class="highlight">Uses safe CPU particles, batched (grouped) models/foliage, swaying grass shaders, &amp; pooled (reused) floor decals without hitting ANGLE or mobile limits</td>
+            </tr>
+            <tr>
+              <th scope="row"><strong>Plugins &amp; mod/dev friendly</strong></th>
+              <td>Heavy native/C++ add-ons or engine plugins tied to newer renderers</td>
+              <td>Fewer add-ons or basic scripts</td>
+              <td class="highlight">Skips heavy C++ plugins so it targets old hardware cleanly &amp; stays open-source pure scripts/shaders for other devs to use</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- CHOICE 2: TECHNICAL EDITION -->
+    <section id="view-technical" class="view-section">
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Technical Edition table">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col" style="width: 18%;">Area</th>
+              <th scope="col" style="width: 24%;">Godot Forward+ (Vulkan + Plugins)</th>
+              <th scope="col" style="width: 20%;">Godot Default (Compatibility / ANGLE)</th>
+              <th scope="col" class="highlight" style="width: 38%;">My 2027 Pure GDScript + .gdshader Stack (Mobile iOS/Android &amp; Win/Linux)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><strong>Backend, build &amp; targets</strong></th>
+              <td>Vulkan 1.0+/D3D12 (crashes on HD 4600 Win); RT/upscaler plugins require modern RTX/RDNA GPUs &amp; high VRAM</td>
+              <td>OpenGL ES 3.0 via ANGLE (D3D11) on Win; native Mesa OpenGL on Linux; mobile GLES/Vulkan</td>
+              <td class="highlight">Open-source Godot 4.8 (<code>gl_compatibility</code>) for 2027 with 100% pure GDScript + <code>.gdshader</code> files (no C++ plugins, GDExtensions, or <code>CompositorEffect</code>) for other devs &amp; mobile (iOS/Android) + desktop (Win auto-detect using statically linked <code>opengl3_angle</code> D3D11 on HD 4600 &amp; Linux native Mesa <code>crocus</code> OpenGL), i5-4590 + HD 4600 floor (~40–45 FPS target), borderless fullscreen (<code>DisplayServer.WINDOW_MODE_FULLSCREEN</code>), 2–4 GB RAM max, 5–15 GB disk (500 MB–2 GB graphics/tech demo with third-person movement &amp; A-to-B NPCs, no combat; ~6-month target on itch.io; maybe Steam later)</td>
+            </tr>
+            <tr>
+              <th scope="row"><strong>Art style &amp; tools</strong></th>
+              <td>Heavy high-poly PBR meshes &amp; large texture sets</td>
+              <td>Basic meshes/textures with limited effects</td>
+              <td class="highlight">PS2/N64-leaning style using Blockbench, Blender 3.6 LTS, &amp; Paint.NET/Aseprite; I'll do most things myself &amp; ask friends/family for help on massive tasks</td>
+            </tr>
+            <tr>
+              <th scope="row"><strong>Base shading &amp; light</strong></th>
+              <td>Multi-pass clustered PBR lighting &amp; shadow maps</td>
+              <td>Basic single/multi-pass GLES3 PBR (capped at 8 Omni + 8 Spot lights per mesh)</td>
+              <td class="highlight">Single-pass custom <code>forward.gdshader</code> (&le; 4 vertex texture lookups; wrapped time uniform <code>wrapf(accumulated_time, 0.0, 3600.0)</code> to prevent float drift) + 1 dynamically moving <code>BAKE_DISABLED</code> <code>DirectionalLight3D</code> for day/night with player control/scrubbing (no multiple baked maps) + baked <code>LightmapGI</code>/vertex fallback; pure GDScript + <code>.gdshader</code></td>
+            </tr>
+            <tr>
+              <th scope="row"><strong>Dynamic light culling</strong></th>
+              <td>GPU compute 3D cluster grid</td>
+              <td>Basic per-mesh CPU object culling (8-light hard cap)</td>
+              <td class="highlight">Pure GDScript <code>WorkerThreadPool</code> spatial/frustum culler packing sorted light data (pos, radius, color, energy) into an <code>Image.FORMAT_RGBAF</code> (e.g., <code>64x2</code>) texture, calling <code>light_tex.update(image)</code> on the main thread once per frame for a <code>global uniform sampler2D</code> (since dynamic <code>Array</code> global uniforms aren't supported)</td>
+            </tr>
+            <tr>
+              <th scope="row"><strong>GI &amp; pseudo-RT</strong></th>
+              <td>Built-in SDFGI, VoxelGI, &amp; SSIL + Vulkan compute/HW RT plugins (require Vulkan &amp; newer GPUs)</td>
+              <td>None (static <code>LightmapGI</code> &amp; <code>ReflectionProbe</code> only; plugins don't fit)</td>
+              <td class="highlight">Hybrid fake-RT / GI built from open-source GLSL math in <code>.gdshader</code> without <code>CompositorEffect</code> or <code>NORMAL_ROUGHNESS_TEXTURE</code> (reconstructing view-space normals from <code>DEPTH_TEXTURE</code>): consolidated screen-space <code>.gdshader</code> pass via fullscreen quad (<code>extra_cull_margin = 16384.0</code>) inside the 3D <code>SubViewport</code> + <code>ReflectionProbe</code> / cubemaps + baked <code>LightmapGI</code>/vertex fallback + MGS2-style duplicated map geometry in a 20–30% overscan border</td>
+            </tr>
+            <tr>
+              <th scope="row"><strong>Shadows &amp; AO</strong></th>
+              <td>Cascaded/omni shadow maps &amp; built-in SSAO (or RT shadow plugins)</td>
+              <td>Basic hard/PCF shadow maps only (no SSAO)</td>
+              <td class="highlight">Screen-space contact shadows (ported GLSL math like Bend Studio contact shadows using <code>textureLod(..., 0.0)</code> in loops) &amp; custom half/quarter-res IGN SSAO in <code>.gdshader</code> (<code>highp</code> + clamped bilateral upsample) on the HD 4600/mobile floor, scaling to depth-only HBAO / GTAO / cavity math on stronger GPUs</td>
+            </tr>
+            <tr>
+              <th scope="row"><strong>Surface depth (POM)</strong></th>
+              <td>HW tessellation &amp; heavy high-poly PBR meshes</td>
+              <td>Basic normal mapping only (no tessellation)</td>
+              <td class="highlight">Scalable 3D surface depth / POM / Silhouette POM (SPOM) inspired by <em>Crimson Desert</em> (constant-bounded loops with early <code>break</code> &amp; <code>textureLod(..., 0.0)</code> so <code>FXC</code> stays fast; 0–4 steps max on HD 4600/mobile floor) + detail normal maps + mesh LODs</td>
+            </tr>
+            <tr>
+              <th scope="row"><strong>Reflections</strong></th>
+              <td>Built-in SSR, VoxelGI cones, <code>ReflectionProbe</code> &amp; RT reflection plugins</td>
+              <td><code>ReflectionProbe</code> / cubemaps only (no SSR)</td>
+              <td class="highlight">3-tier mix: consolidated screen-space reflections (SSR) in <code>.gdshader</code> (with 20–30% overscan margin) + MGS2-style duplicated geometry &amp; shader tricks (mirrored world/characters with vertical clip &amp; distortion shaders) + cubemaps / <code>ReflectionProbe</code>s</td>
+            </tr>
+            <tr>
+              <th scope="row"><strong>Fog, world &amp; LODs</strong></th>
+              <td>3D froxel volumetric fog &amp; streaming terrain add-ons</td>
+              <td>Basic exponential/height distance fog only</td>
+              <td class="highlight">More open than <em>Lies of P</em> / <em>Bloodborne</em> connected style with wider sightlines, extra paths &amp; zone room, one-time sculpted terrain + mountains, impostors/dithered LODs, &amp; SFS 2-style flat layers + <code>.gdshader</code> tricks (parallax cloud shells, pre-baked normal/density chunks, depth-faded fog cards) using wrapped time (<code>wrapf(accumulated_time, 0.0, 3600.0)</code>)</td>
+            </tr>
+            <tr>
+              <th scope="row"><strong>Upscaling &amp; temporal</strong></th>
+              <td>Native res, built-in FSR 1.0 / FSR 2.2, or DLSS/XeSS / FSR 3 plugins (require Vulkan/compute/vendor SDKs &amp; break on HD 4600)</td>
+              <td>Native res or basic bilinear stretch only (no denoising; upscaler plugins unsupported)</td>
+              <td class="highlight">TAA-lite 20–30% overscanned 480p/540p reconstructed to 720p+ via GDScript FOV math (<code>2.0 * atan(tan(deg_to_rad(base_fov) * 0.5) * overscan_scale)</code>), Halton(2,3) vertex jitter on <code>PROJECTION_MATRIX</code> with an un-jittered <code>prev_vp</code> matrix for depth reprojection + explicitly clamped <code>3x3</code> YCoCg neighborhood clamping, using GDScript ping-ponged <code>SubViewport</code>s (<code>UPDATE_ONCE</code>) &amp; <code>RGBAH</code> buffers to cut DDR3 bandwidth</td>
+            </tr>
+            <tr>
+              <th scope="row"><strong>Warm-up &amp; frame pacing</strong></th>
+              <td>Raw FPS only (or vendor frame-gen plugins needing newer GPUs)</td>
+              <td>Raw FPS only</td>
+              <td class="highlight">Pre-recorded 240p/360p GDScript loading warm-up pass (<code>ShaderMaterial</code>s, particles, decals &amp; camera/movement sequence) to compile <code>FXC</code> shaders upfront &amp; cut stutters (since Compatibility lacks Vulkan/D3D12 ubershaders), plus optional camera-reprojection smoothing to help 40–45 FPS feel closer to 60+ Hz</td>
+            </tr>
+            <tr>
+              <th scope="row"><strong>Movement, NPCs &amp; decals</strong></th>
+              <td>Full gameplay/combat/AI systems, <code>GPUParticles3D</code> compute collisions &amp; <code>Decal</code> node</td>
+              <td>Basic <code>GPUParticles3D</code> (no collisions/sub-emitters) &amp; no <code>Decal</code> node</td>
+              <td class="highlight">Third-person character movement &amp; simple point-A-to-point-B enemy NPCs (no combat) for the graphics/tech demo, paired with shader vertex animation, <code>MultiMeshInstance3D</code> batching, <code>CPUParticles3D</code> (avoiding <code>GPUParticles</code> ANGLE vertex-texture link limits), &amp; pooled projected decal quads</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- CHOICE 3: GAMER ROADMAP (W.I.P.) -->
+    <section id="view-gamer-roadmap" class="view-section">
+      <div class="wip-banner">
+        <strong>Work in Progress (W.I.P.):</strong> This gamer roadmap is still a draft (~6-month target for a graphics/tech demo—no combat)—timelines, graphics options, &amp; demo details may change as work progresses.
+      </div>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Gamer Roadmap table">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col" style="width: 15%;">Stage</th>
+              <th scope="col" style="width: 22%;">Milestone</th>
+              <th scope="col" style="width: 41%;">What Players Can Expect</th>
+              <th scope="col" class="highlight" style="width: 22%;">Goal</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><span class="phase-tag">Stage 1</span><span class="timeline">Months 1–2 (~6-Mo Target)</span></th>
+              <td><strong>Smooth scaling &amp; sharp UI</strong></td>
+              <td>Lower internal rendering (like 480p/540p) upscaled toward 720p+ with past-frame cleanup so menus &amp; HUD stay crisp while older PCs &amp; phones keep breathing room</td>
+              <td class="highlight">Cleaner edges &amp; readable HUD on mobile &amp; older PCs</td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="phase-tag">Stage 2</span><span class="timeline">Months 2–4 (~6-Mo Target)</span></th>
+              <td><strong>Sun/moon control, depth &amp; warm-up</strong></td>
+              <td>Dynamically moving sun &amp; moon that you can also adjust/control yourself, fake bounce light, surface depth (like brick &amp; stone), contact shadows/AO sliders, &amp; a quick 240p/360p warm-up step to cut first-time stutters</td>
+              <td class="highlight">Controllable day/night atmosphere &amp; steadier 40–45 FPS (with optional smoothing)</td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="phase-tag">Stage 3</span><span class="timeline">Months 4–5 (~6-Mo Target)</span></th>
+              <td><strong>Open retro world &amp; presets</strong></td>
+              <td>PS2/N64-inspired zones more open than <em>Lies of P</em>/<em>Bloodborne</em> with wider sightlines &amp; extra paths, selectable quality presets/toggles, third-person movement, &amp; simple point-A-to-point-B enemy NPCs (no combat)</td>
+              <td class="highlight">Graphics/tech showcase with movement &amp; NPC motion on low &amp; mid-range gear</td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="phase-tag">Stage 4</span><span class="timeline">~Month 6 Target</span></th>
+              <td><strong>itch.io graphics/tech demo</strong></td>
+              <td>A 500 MB–2 GB graphics/tech demo planned around the ~6-month mark on itch.io (maybe Steam later) for mobile &amp; desktop, keeping RAM &amp; storage reasonable while sharing the setup openly</td>
+              <td class="highlight">Accessible graphics/tech demo targeting 2–4 GB RAM max</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- CHOICE 4: TECHNICAL ROADMAP -->
+    <section id="view-technical-roadmap" class="view-section">
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Technical Roadmap table">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col" style="width: 14%;">Phase</th>
+              <th scope="col" style="width: 22%;">Step</th>
+              <th scope="col" style="width: 42%;">What to build (pure GDScript + .gdshader)</th>
+              <th scope="col" style="width: 22%;">Target</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><span class="phase-tag">Phase 1</span><span class="timeline">Months 1–2 (~6-Mo Target)</span></th>
+              <td><strong>1.1 Backend &amp; upscaler</strong></td>
+              <td>Lock project to Godot 4.8 <code>gl_compatibility</code> with 100% pure GDScript + <code>.gdshader</code> files (no C++ plugins, GDExtensions, or <code>CompositorEffect</code>) across mobile (iOS/Android) &amp; desktop (Win auto-detect using statically linked <code>opengl3_angle</code> D3D11 on HD 4600 &amp; Linux native Mesa <code>crocus</code> OpenGL) with borderless fullscreen (<code>DisplayServer.WINDOW_MODE_FULLSCREEN</code>). Set up the 20–30% overscanned <code>SubViewport</code> with FOV math, Halton(2,3) vertex jitter on <code>PROJECTION_MATRIX</code>, un-jittered <code>prev_vp</code> depth reprojection with explicitly clamped <code>3x3</code> YCoCg neighborhood clamping, GDScript ping-ponged history viewports (<code>UPDATE_ONCE</code>), &amp; a crisp native-res HUD</td>
+              <td>480p/540p &rarr; 720p+ TAA-lite reprojection upscaler targeting mobile &amp; desktop with sharp HUD &amp; no readback stalls</td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="phase-tag">Phase 1</span><span class="timeline">Months 1–2 (~6-Mo Target)</span></th>
+              <td><strong>1.2 Forward shader &amp; CPU lights</strong></td>
+              <td>Write single-pass <code>forward.gdshader</code> (&le; 4 vertex texture lookups; wrapped time uniform <code>wrapf(accumulated_time, 0.0, 3600.0)</code> to prevent float drift; PS2/N64-leaning style; 1 dynamically moving <code>BAKE_DISABLED</code> <code>DirectionalLight3D</code> for day/night with player control/scrubbing instead of multiple baked maps) with <code>LightmapGI</code>/vertex fallback, detail normal maps, &amp; constant-bounded 3D surface depth / POM / Silhouette POM (SPOM; early <code>break</code> + <code>textureLod(..., 0.0)</code>; 0–4 steps max on HD 4600/mobile floor). Hook up GDScript <code>WorkerThreadPool</code> light culling packing sorted light data into a <code>64x2</code> <code>Image.FORMAT_RGBAF</code> texture with <code>light_tex.update(image)</code> once per frame for a <code>global uniform sampler2D</code></td>
+              <td>Controllable dynamic sun/moon, multi-light &amp; 3D surface depth across target devices</td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="phase-tag">Phase 2</span><span class="timeline">Months 2–4 (~6-Mo Target)</span></th>
+              <td><strong>2.1 Consolidated screen-space &amp; post</strong></td>
+              <td>Port open-source GLSL math directly into <code>.gdshader</code> files without <code>CompositorEffect</code> or <code>NORMAL_ROUGHNESS_TEXTURE</code>, reconstructing view-space normals from <code>DEPTH_TEXTURE</code> &amp; running consolidated half/quarter-res screen-space effects (IGN SSAO, screen-space contact shadows, SSR/fake-RT bounce/cavity) via a fullscreen quad (<code>extra_cull_margin = 16384.0</code>) inside the 3D <code>SubViewport</code> using <code>RGBAH</code> buffers, clamped <code>texelFetch()</code> coords, &amp; a separate cleanup/temporal upsample <code>.gdshader</code> pass to save DDR3 bandwidth &amp; keep <code>FXC</code> fast</td>
+              <td>Clean lighting/AO &amp; steady ~40–45 FPS target (up to 60+ Hz with smoothing)</td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="phase-tag">Phase 2</span><span class="timeline">Months 2–4 (~6-Mo Target)</span></th>
+              <td><strong>2.2 MGS2 tricks, fog &amp; warm-up</strong></td>
+              <td>Add MGS2-style duplicated geometry &amp; <code>.gdshader</code> tricks for floor reflections/fake-RT bounce, cubemaps / probes, layered fog/cloud cards, impostors/dithered LODs, one-time sculpted terrain + mountains (more open than <em>Lies of P</em> / <em>Bloodborne</em> connected style with wider sightlines &amp; extra paths), &amp; a pre-recorded 240p/360p GDScript loading warm-up pass (<code>ShaderMaterial</code>s, particles, decals &amp; camera/movement sequence) to compile <code>FXC</code> shaders early &amp; cut stutters</td>
+              <td>Targets low stutter, solid reflections/fog, &amp; depth on HD 4600/mobile &amp; up</td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="phase-tag">Phase 3</span><span class="timeline">Months 4–5 (~6-Mo Target)</span></th>
+              <td><strong>3.1 Tech showcase space &amp; presets</strong></td>
+              <td>Build PS2/N64-leaning art/models/textures with Blockbench, Blender 3.6 LTS, &amp; Paint.NET/Aseprite (doing most things myself &amp; asking friends/family for help on massive tasks); add third-person character movement (no combat) &amp; basic point-A-to-point-B enemy NPCs, sun/moon controls, graphics presets (480p/540p/720p+ &amp; AO/3D depth/reprojection toggles), a frame-time/RAM/draw-call counter, &amp; mobile + Win/Linux exports</td>
+              <td>Graphics/tech showcase targeting ~40–45 FPS on HD 4600/mobile</td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="phase-tag">Phase 4</span><span class="timeline">Months 5–6 (~6-Mo Target)</span></th>
+              <td><strong>4.1 Batching, particles &amp; NPC motion</strong></td>
+              <td>Refine third-person movement &amp; simple A-to-B enemy NPC patrols (no combat) with <code>CPUParticles3D</code>, <code>MultiMeshInstance3D</code> batching, pooled floor decals, &amp; vertex shader motion (avoiding <code>GPUParticles</code> ANGLE vertex-texture link limits)</td>
+              <td>Smooth traversal &amp; light CPU/instanced effects on mobile &amp; desktop</td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="phase-tag">Phase 4</span><span class="timeline">~Month 6 Target</span></th>
+              <td><strong>4.2 Streaming &amp; itch.io graphics/tech demo</strong></td>
+              <td>Add background loading (<code>ResourceLoader.load_threaded_request</code>), HLODs, <code>MultiMeshInstance3D</code> props/foliage, &amp; distance-throttled A-to-B NPCs; drop the 500 MB–2 GB graphics/tech demo around the ~6-month mark on <strong>itch.io</strong> (maybe Steam later) &amp; open-source the setup for other devs</td>
+              <td>~6-month itch.io graphics/tech demo (500 MB–2 GB) targeting 2–4 GB RAM max &amp; 5–15 GB storage</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="callout" id="shared-callout">
+      <strong>Quick Hardware Notes:</strong> Pure GDScript + <code>.gdshader</code> open-source stack (2–4 GB RAM max) on Godot 4.8 <code>gl_compatibility</code>. Uses default Windows auto-detect (<code>opengl3_angle</code> D3D11 on HD 4600), Linux Mesa <code>crocus</code>, mobile (iOS/Android), borderless fullscreen, 240p/360p shader warm-up, &amp; consolidated <code>RGBAH</code> passes.
+    </div>
+  </div>
+
+  <script>
+    const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
+    const motion = true;
+    let noteAnim = null;
+    const $ = id => document.getElementById(id);
+
+    function anim(el, frames, duration, delay = 0) {
+      if (!motion || !el || !el.animate) return null;
+      return el.animate(frames, { duration, delay, easing: EASE, fill: 'backwards' });
+    }
+    const rise = (el, delay = 0, y = -10) => anim(el,
+      [{ opacity: 0, transform: `translateY(${y}px)` }, { opacity: 1, transform: 'none' }], 420, delay);
+
+    function press(btn, on) {
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', on);
+    }
+
+    // Rows sweep in one after another (sideways, so no scrollbar flashes)
+    function enterSection(sec) {
+      rise(sec.querySelector('.wip-banner'));
+      sec.querySelectorAll('tr').forEach((row, i) => {
+        [...row.children].forEach((cell, j) => anim(cell,
+          [{ opacity: 0, transform: 'translateX(-24px)' }, { opacity: 1, transform: 'none' }],
+          420, i * 55 + j * 35));
+      });
+    }
+
+    let viewAnim = null;
+    function selectView(name) {
+      if (document.querySelector('.view-section.active').id === 'view-' + name) return;
+      const from = document.querySelector('.view-section.active').getBoundingClientRect().height;
+      if (viewAnim) viewAnim.cancel();
+      document.querySelectorAll('.choice-btn').forEach(btn => {
+        const on = btn.dataset.view === name;
+        press(btn, on);
+      });
+      document.querySelectorAll('.view-section').forEach(sec => {
+        const on = sec.id === 'view-' + name;
+        sec.classList.toggle('active', on);
+        if (on) {
+          const to = sec.getBoundingClientRect().height;
+          viewAnim = anim(sec, [
+            { height: from + 'px', overflow: 'clip' },
+            { height: to + 'px', overflow: 'clip' }
+          ], 320);
+          enterSection(sec);
+        }
+      });
+    }
+
+    function toggleSpacing() {
+      const btn = $('btn-spacing');
+      const compact = !btn.classList.contains('active');
+      document.querySelectorAll('.view-section').forEach(s => s.classList.toggle('compact-mode', compact));
+      btn.classList.toggle('active', compact);
+      btn.textContent = compact ? 'Spacing: Compact' : 'Spacing: Normal';
+    }
+
+    function toggleNotes() {
+      const box = $('shared-callout'), btn = $('btn-notes');
+      const show = btn.getAttribute('aria-pressed') !== 'true';
+      const wasHidden = box.classList.contains('is-hidden');
+      const from = wasHidden ? 0 : box.getBoundingClientRect().height;
+      if (noteAnim) noteAnim.cancel();
+      press(btn, show);
+      box.classList.remove('is-hidden');
+      const full = box.getBoundingClientRect().height;
+      const closed = { height: '0px', paddingTop: '0px', paddingBottom: '0px', opacity: 0 };
+      const open = { height: full + 'px', opacity: 1 };
+      noteAnim = anim(box, show
+        ? [wasHidden ? closed : { height: from + 'px' }, open]
+        : [{ height: from + 'px', opacity: 1 }, closed], 320);
+      const done = () => { box.classList.toggle('is-hidden', !show); noteAnim = null; };
+      if (noteAnim) noteAnim.onfinish = done; else done();
+    }
+
+    function intro() {
+      rise($('page-header'));
+      document.querySelectorAll('.badge').forEach((b, i) => rise(b, 180 + i * 80, 12));
+      rise($('choice-panel'), 100);
+      document.querySelectorAll('.choice-btn').forEach((b, i) => rise(b, 260 + i * 90, 18));
+      enterSection(document.querySelector('.view-section.active'));
+    }
+
+    document.documentElement.classList.add('motion');
+    // Column names shown above each cell in the phone layout
+    document.querySelectorAll('table').forEach(table => {
+      const names = [...table.querySelectorAll('thead th')].map(th => th.textContent.trim());
+      table.querySelectorAll('tbody tr').forEach(row =>
+        [...row.children].forEach((cell, i) => cell.dataset.label = names[i]));
+    });
+
+    intro();
+  </script>
+</body>
+</html>
