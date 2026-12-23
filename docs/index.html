@@ -352,6 +352,12 @@
       tbody tr > th { background: #0b1220 !important; border-bottom: 2px solid var(--accent) !important; }
       tbody tr > td.highlight { background: rgba(71, 140, 191, 0.24); border-left: 4px solid var(--accent); }
     }
+    /* Phone badges: one panel with divided rows */
+    @media (max-width: 700px) {
+      .meta-bar { flex-direction: column; gap: 0; background: var(--badge-bg); border: 1px solid #2b4c7e; border-radius: 8px; overflow: hidden; }
+      .meta-bar .badge { background: none; border: none; border-radius: 0; padding: 0.55rem 0.75rem; font-size: 0.78rem; }
+      .meta-bar .badge + .badge { border-top: 1px solid #2b4c7e; }
+    }
   </style>
 </head>
 <body>
@@ -361,9 +367,9 @@
       <p class="subtitle">Pick Gamer Edition, Technical Edition, Gamer Roadmap (W.I.P.), or Technical Roadmap below</p>
       <div class="meta-bar">
         <span class="badge">Mobile (iOS/Android) &amp; Desktop (Windows/Linux/macOS)</span>
-        <span class="badge">Minimum specs: i5-4590, HD 4600, 8 GB RAM &amp; 5–15 GB (estimated)</span>
+        <span class="badge">Minimum specs: i5-4590, HD 4600, 8 GB RAM &amp; <span style="white-space: nowrap">5–15 GB</span> (estimated)</span>
         <span class="badge">2027: itch.io (Maybe Steam Later) &bull; Open Source</span>
-        <span class="badge">Art: Me &amp; Friends &bull; Gameplay/AI: Me &bull; Pure GDScript + .gdshader</span>
+        <span class="badge">Art: Me &amp; Friends &bull; Gameplay/AI: Me &bull; Pure GDScript <span style="white-space: nowrap">+ .gdshader</span></span>
       </div>
     </header>
 
